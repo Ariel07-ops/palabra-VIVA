@@ -168,10 +168,16 @@ export function hablarTextoPorFrases(textoLimpio, meta = {}) {
         navigator.mediaSession.playbackState = "none";
 
       // --- BYPASS: MODO CONTINUO ---
+      // --- BYPASS: MODO CONTINUO ---
       const modoContinuo = localStorage.getItem("pv_modo_continuo") === "true";
       if (modoContinuo && typeof window.irAlSiguienteCapitulo === "function") {
         setTimeout(() => {
-          window.irAlSiguienteCapitulo(true); // Salta y reproduce automáticamente
+          window.irAlSiguienteCapitulo(true); // Salta al capítulo siguiente
+
+          const btnAudio = document.getElementById("bible-audio-trigger");
+          if (btnAudio) {
+            btnAudio.click();
+          }
         }, 900);
       }
       return;

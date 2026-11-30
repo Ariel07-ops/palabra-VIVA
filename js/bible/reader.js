@@ -368,7 +368,16 @@ export async function abrirNuevoTestamento() {
     }
   }
 }
+function dispararAutoclickContinuo() {
+  const chkContinuo = document.getElementById("chk-modo-continuo");
+  const btnEscuchar = document.getElementById("bible-audio-trigger");
 
+  if (chkContinuo?.checked && btnEscuchar) {
+    setTimeout(() => {
+      btnEscuchar.click();
+    }, 300);
+  }
+}
 export function cargarCapitulosLibro(nombreLibro, versesArray, pantallaOrigen) {
   const changeScreen = window.changeScreen;
   const screenCapitulos =
@@ -439,7 +448,13 @@ export function renderizarVersiculosCapitulo(
   if (typeof changeScreen === "function" && screenLectura) {
     changeScreen(screenLectura);
   }
+  if (typeof changeScreen === "function" && screenLectura) {
+    changeScreen(screenLectura);
+  }
 
+  if (typeof window.subirArribaTodo === "function") {
+    window.subirArribaTodo();
+  }
   // Guardar estado actual para el módulo de audio y controles MediaSession
   window.pvAudioEstado = window.pvAudioEstado || {};
   window.pvAudioEstado.libro = nombreLibro;
@@ -499,6 +514,15 @@ export function renderizarVersiculosCapitulo(
   }
   if (areaLectura) areaLectura.innerHTML = htmlVersos;
 
+  if (typeof window.subirArribaTodo === "function") {
+    window.subirArribaTodo("#texto-lectura-final");
+    requestAnimationFrame(() => {
+      window.subirArribaTodo("#texto-lectura-final");
+      setTimeout(() => {
+        window.subirArribaTodo("#texto-lectura-final");
+      }, 50);
+    });
+  }
   // Sincronizar estado del checkbox del Modo Continuo
   const chkContinuo = document.getElementById("chk-modo-continuo");
   if (chkContinuo) {

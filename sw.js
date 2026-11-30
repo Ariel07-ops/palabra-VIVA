@@ -1,4 +1,4 @@
-const CACHE_NAME = "palabra-viva-v27";
+const CACHE_NAME = "palabra-viva-v28";
 
 const urlsToCache = [
   "./",
@@ -28,8 +28,8 @@ const urlsToCache = [
   "./assets/imagen/pagina1.jpg",
   "./assets/imagen/camino1.jpg",
   "./assets/imagen/camino2.jpg",
-  "./assets/imagen/camino3.jpg",
   "./assets/imagen/camino4.jpg",
+  "./assets/imagen/camino5.jpg",
   "./assets/imagen/escalon1.jpg",
   "./assets/imagen/escalon2.jpg",
   "./assets/imagen/escalon3.jpg",

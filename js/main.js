@@ -70,6 +70,59 @@ window.devolverFocoPC = devolverFocoPC;
 window.obtenerIdiomaInicial = obtenerIdiomaInicial;
 window.actualizarTooltipSubrayados = actualizarTooltipSubrayados;
 
+window.subirArribaTodo = function (selectorContenedor = null) {
+  const screenLectura = document.getElementById("screen-lectura");
+  const candidatos = [
+    selectorContenedor
+      ? typeof selectorContenedor === "string"
+        ? document.querySelector(selectorContenedor)
+        : selectorContenedor
+      : null,
+    screenLectura,
+    screenLectura?.querySelector("main.content-area"),
+    screenLectura?.querySelector(".content-area"),
+    document.getElementById("texto-lectura-final"),
+    document.scrollingElement,
+    document.documentElement,
+    document.body,
+  ].filter(Boolean);
+
+  candidatos.forEach((el) => {
+    try {
+      el.scrollTop = 0;
+      if (typeof el.scrollTo === "function") {
+        el.scrollTo({ top: 0, left: 0, behavior: "auto" });
+      }
+    } catch (e) {}
+  });
+
+  window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+};
+// ==========================================
+// PEDIR ALMACENAMIENTO PERSISTENTE
+// ==========================================
+async function pedirPersistencia() {
+  if (navigator.storage && navigator.storage.persist) {
+    try {
+      const yaEsPersistente = await navigator.storage.persisted();
+
+      if (yaEsPersistente) {
+        console.log("✓ El almacenamiento ya es persistente");
+        return;
+      }
+
+      const concedido = await navigator.storage.persist();
+      console.log(
+        concedido
+          ? "✓ Almacenamiento persistente concedido"
+          : "⚠ El navegador no concedió persistencia",
+      );
+    } catch (error) {
+      console.warn("No se pudo pedir persistencia:", error);
+    }
+  }
+}
+
 // 3. INICIALIZACIÓN TRAS CARGAR EL DOM
 document.addEventListener("DOMContentLoaded", () => {
   console.log("Palabra Viva iniciada – versión modular completa");
@@ -92,31 +145,10 @@ document.addEventListener("DOMContentLoaded", () => {
       changeScreen("screen-asistente");
     });
   }
-});
-document.addEventListener("DOMContentLoaded", () => {
-  const modalBienvenida = document.getElementById("modal-bienvenida");
-  const btnCerrar = document.getElementById("btn-cerrar-bienvenida");
 
-  // Verificamos si es la primera vez que abre la app
-  if (modalBienvenida && !localStorage.getItem("pv_bienvenida_vista")) {
-    // Le damos un pequeño respiro (ej. 1.5 seg) por si está pasando el splash screen
-    setTimeout(() => {
-      modalBienvenida.style.display = "flex";
-    }, 1500);
-  }
-
-  if (btnCerrar) {
-    btnCerrar.addEventListener("click", () => {
-      modalBienvenida.style.display = "none";
-      localStorage.setItem("pv_bienvenida_vista", "true");
-    });
-  }
-});
-document.addEventListener("DOMContentLoaded", () => {
+  // Tooltip del asistente en inicio
   const btnAsistente = document.getElementById("btn-asistente-home");
-
   if (btnAsistente) {
-    // Si ya usó o vio el aviso en otra sesión, lo ocultamos de entrada
     if (localStorage.getItem("pv_tooltip_asistente_visto")) {
       btnAsistente.classList.add("ocultar-tooltip");
     } else {
@@ -125,16 +157,17 @@ document.addEventListener("DOMContentLoaded", () => {
         localStorage.setItem("pv_tooltip_asistente_visto", "true");
       };
 
-      // Si no lo tocan, desaparece igual a los 20 segundos y queda marcado como visto
       const timerTooltip = setTimeout(ocultarYGuardar, 20000);
 
-      // Si lo tocan antes, se oculta al instante, se limpia el timer y queda guardado
       btnAsistente.addEventListener("click", () => {
         clearTimeout(timerTooltip);
         ocultarYGuardar();
       });
     }
   }
+
+  // Pedir persistencia (no bloquea)
+  pedirPersistencia();
 });
 
 function esVersiculoSubrayado(el) {
@@ -177,7 +210,6 @@ function actualizarTooltipSubrayados(aleatorio = false) {
   const elegido = subrayados[0];
   elegido.classList.add("tooltip-subrayado-activo");
 
-  // Cierra el tooltip apenas se toca el versículo o cualquier cosa dentro de él
   elegido.addEventListener(
     "click",
     () => {
@@ -187,110 +219,8 @@ function actualizarTooltipSubrayados(aleatorio = false) {
     { once: true },
   );
 }
-// ==========================================
-// PEDIR ALMACENAMIENTO PERSISTENTE
-// ==========================================
-async function pedirPersistencia() {
-  if (navigator.storage && navigator.storage.persist) {
-    try {
-      const yaEsPersistente = await navigator.storage.persisted();
 
-      if (yaEsPersistente) {
-        console.log("✓ El almacenamiento ya es persistente");
-        return;
-      }
-
-      const concedido = await navigator.storage.persist();
-      console.log(
-        concedido
-          ? "✓ Almacenamiento persistente concedido"
-          : "⚠ El navegador no concedió persistencia",
-      );
-    } catch (error) {
-      console.warn("No se pudo pedir persistencia:", error);
-    }
-  }
-}
-
-// Llamarla al iniciar
-document.addEventListener("DOMContentLoaded", () => {
-  // ... tu código actual de inicialización ...
-
-  // Pedir persistencia (no bloquea)
-  pedirPersistencia();
-});
 // === Modal de Bienvenida: idioma inicial y aparición única ===
-(function () {
-  function detectarIdiomaInicial() {
-    const guardado = localStorage.getItem("idiomaPalabraViva");
-    if (guardado && ["es", "en", "pt"].includes(guardado)) {
-      return guardado;
-    }
-
-    const candidatos =
-      Array.isArray(navigator.languages) && navigator.languages.length
-        ? navigator.languages
-        : [navigator.language || "es"];
-
-    for (const raw of candidatos) {
-      const lang = String(raw).toLowerCase();
-      if (lang.startsWith("pt")) return "pt";
-      if (lang.startsWith("en")) return "en";
-      if (lang.startsWith("es")) return "es";
-    }
-
-    return "es";
-  }
-
-  function aplicarIdiomasData(idioma) {
-    document.documentElement.lang = idioma;
-    localStorage.setItem("idiomaPalabraViva", idioma);
-
-    document.querySelectorAll("[data-es]").forEach((el) => {
-      const texto =
-        el.getAttribute(`data-${idioma}`) || el.getAttribute("data-es");
-      if (texto !== null) {
-        el.textContent = texto;
-      }
-    });
-  }
-
-  function iniciarBienvenida() {
-    const idioma = detectarIdiomaInicial();
-
-    if (typeof cambiarIdioma === "function") {
-      cambiarIdioma(idioma);
-    } else {
-      aplicarIdiomasData(idioma);
-    }
-
-    const modal = document.getElementById("modal-bienvenida");
-    const btnComenzar = document.getElementById("btn-cerrar-bienvenida");
-    const claveVista = "palabraVivaBienvenidaVista_v1";
-
-    if (!modal) return;
-
-    if (localStorage.getItem(claveVista) === "1") {
-      modal.style.display = "none";
-      return;
-    }
-
-    modal.style.display = "flex";
-
-    if (btnComenzar) {
-      btnComenzar.addEventListener("click", () => {
-        modal.style.display = "none";
-        localStorage.setItem(claveVista, "1");
-      });
-    }
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", iniciarBienvenida);
-  } else {
-    iniciarBienvenida();
-  }
-})(); // === Modal de Bienvenida: idioma inicial y aparición única ===
 (function () {
   function detectarIdiomaInicial() {
     const guardado = localStorage.getItem("idiomaPalabraViva");
