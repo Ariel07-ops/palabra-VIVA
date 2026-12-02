@@ -1,4 +1,4 @@
-const CACHE_NAME = "palabra-viva-v28";
+const CACHE_NAME = "palabra-viva-v29";
 
 const urlsToCache = [
   "./",
@@ -20,6 +20,7 @@ const urlsToCache = [
   "./js/assistant/chat.js",
   "./js/assistant/engine.js",
   // Imágenes
+  "./assets/imagen/logo-redondo.jpg",
   "./assets/imagen/logo-redondo.png",
   "./assets/imagen/logo-192.png",
   "./assets/imagen/splash-cruz-nitida.png",
@@ -46,6 +47,7 @@ const urlsToCache = [
   "./assets/imagen/herramientas.jpeg",
   "./assets/imagen/acerca.jpeg",
   "./assets/imagen/asistente.jpeg",
+  "./assets/imagen/btnVolver.png",
   // Audio
   "./assets/audio/intro.mp3",
   // Datos
