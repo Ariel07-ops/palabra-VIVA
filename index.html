@@ -178,7 +178,9 @@
     <div id="screen-bible-detail" class="screen">
       <div class="app-container">
         <header class="main-header">
-  <button class="btn-back" onclick="changeScreen('screen-main')">⬅</button>
+  <button class="btn-back btn-volver-img" onclick="changeScreen('screen-main')" aria-label="Volver">
+  <img src="assets/imagen/btnVolver.png" alt="Volver">
+</button>
   <h1 class="brand-title text-gold" 
       data-es="La Sagrada Escritura" 
       data-en="The Holy Scripture" 
@@ -254,9 +256,9 @@
     <div id="screen-antiguo" class="screen">
       <div class="app-container">
         <header class="main-header">
-          <button class="btn-back" onclick="changeScreen('screen-bible-detail')">
-            ⬅
-          </button>
+          <button class="btn-back btn-volver-img" onclick="changeScreen('screen-bible-detail')" aria-label="Volver">
+  <img src="assets/imagen/btnVolver.png" alt="Volver">
+</button>
           <h1 class="brand-title text-gold" data-es="Antiguo Testamento" data-en="Old Testament" data-pt="Antigo Testamento">Antiguo Testamento</h1>
           <p class="header-statement text-silver" data-es="Seleccioná un libro para continuar." data-en="Select a book to continue." data-pt="Selecione um livro para continuar.">Seleccioná un libro para continuar.</p>
         </header>
@@ -279,9 +281,9 @@
 <div id="screen-capitulos" class="screen">
   <div class="app-container">
     <header class="main-header">
-      <button class="btn-back" onclick="changeScreen('screen-antiguo')">
-        ⬅
-      </button>
+      <button class="btn-back btn-volver-img" onclick="changeScreen('screen-antiguo')" aria-label="Volver">
+  <img src="assets/imagen/btnVolver.png" alt="Volver">
+</button>
 
       <h1 class="brand-title text-gold" id="titulo-libro-seleccionado">Libro</h1>
 
@@ -382,12 +384,9 @@
     "
   >
     
-    <button
-      class="btn-back"
-      onclick="changeScreen('screen-capitulos')"
-          >
-      ⬅
-    </button>
+    <button class="btn-back btn-volver-img" onclick="changeScreen('screen-capitulos')" aria-label="Volver">
+  <img src="assets/imagen/btnVolver.png" alt="Volver">
+</button>
 
     <!-- 2. Botón Escuchar -->
     <button
@@ -536,9 +535,9 @@
     <div id="screen-nuevo" class="screen">
       <div class="app-container">
         <header class="main-header">
-          <button class="btn-back" onclick="changeScreen('screen-bible-detail')">
-            ⬅
-          </button>
+          <button class="btn-back btn-volver-img" onclick="changeScreen('screen-bible-detail')" aria-label="Volver">
+  <img src="assets/imagen/btnVolver.png" alt="Volver">
+</button>
           <h1 class="brand-title text-gold text-shadow" data-es="Nuevo Testamento" data-en="New Testament" data-pt="Novo Testamento">Nuevo Testamento</h1>
           <p class="header-statement text-silver text-shadow" data-es="Seleccioná un libro para continuar." data-en="Select a book to continue." data-pt="Selecione um livro para continuar.">Seleccioná un libro para continuar.</p>
         </header>
@@ -607,7 +606,9 @@
     <div id="screen-path-detail" class="screen">
       <div class="app-container path-theme">
         <header class="main-header">
-          <button class="btn-back" onclick="changeScreen('screen-main')">⬅</button>
+          <button class="btn-back btn-volver-img" onclick="changeScreen('screen-main')" aria-label="Volver">
+  <img src="assets/imagen/btnVolver.png" alt="Volver">
+</button>
           <h1 class="brand-title text-gold text-shadow" 
               data-es="CAMINEMOS CON JESÚS" 
               data-en="WALK WITH JESUS" 
@@ -706,7 +707,9 @@
     <!-- Pantallas de Estado en el camino de Emaús (Alimentadas 100% desde Estados.json) -->
 
     <div id="screen-agradecido" class="screen">
-      <button class="btn-back-path" onclick="changeScreen('screen-path-detail')">⬅</button>
+      <button class="btn-back-path btn-volver-img" onclick="changeScreen('screen-path-detail')" aria-label="Volver">
+  <img src="assets/imagen/btnVolver.png" alt="Volver">
+</button>
       <h2 class="titulo-estado"></h2>
       <p class="acogida-estado"></p>
 
@@ -734,7 +737,9 @@
     </div>
 
     <div id="screen-cansado" class="screen">
-      <button class="btn-back-path" onclick="changeScreen('screen-path-detail')">⬅</button>
+      <button class="btn-back-path btn-volver-img" onclick="changeScreen('screen-path-detail')" aria-label="Volver">
+  <img src="assets/imagen/btnVolver.png" alt="Volver">
+</button>
       <h2 class="titulo-estado"></h2>
       <p class="acogida-estado"></p>
       <div class="bloque-evangelio">
@@ -754,7 +759,9 @@
     </div>
 
     <div id="screen-bendecido" class="screen">
-      <button class="btn-back-path" onclick="changeScreen('screen-path-detail')">⬅</button>
+      <button class="btn-back-path btn-volver-img" onclick="changeScreen('screen-path-detail')" aria-label="Volver">
+  <img src="assets/imagen/btnVolver.png" alt="Volver">
+</button>
       <h2 class="titulo-estado"></h2>
       <p class="acogida-estado"></p>
       <div class="bloque-evangelio">
@@ -774,7 +781,9 @@
     </div>
 
     <div id="screen-feliz" class="screen">
-      <button class="btn-back-path" onclick="changeScreen('screen-path-detail')">⬅</button>
+      <button class="btn-back-path btn-volver-img" onclick="changeScreen('screen-path-detail')" aria-label="Volver">
+  <img src="assets/imagen/btnVolver.png" alt="Volver">
+</button>
       <h2 class="titulo-estado"></h2>
       <p class="acogida-estado"></p>
       <div class="bloque-evangelio">
@@ -794,7 +803,9 @@
     </div>
 
     <div id="screen-triste" class="screen">
-      <button class="btn-back-path" onclick="changeScreen('screen-path-detail')">⬅</button>
+      <button class="btn-back-path btn-volver-img" onclick="changeScreen('screen-path-detail')" aria-label="Volver">
+  <img src="assets/imagen/btnVolver.png" alt="Volver">
+    </button>
       <h2 class="titulo-estado"></h2>
       <p class="acogida-estado"></p>
       <div class="bloque-evangelio">
@@ -814,7 +825,9 @@
     </div>
 
     <div id="screen-temeroso" class="screen">
-      <button class="btn-back-path" onclick="changeScreen('screen-path-detail')">⬅</button>
+      <button class="btn-back-path btn-volver-img" onclick="changeScreen('screen-path-detail')" aria-label="Volver">
+  <img src="assets/imagen/btnVolver.png" alt="Volver">
+</button>
       <h2 class="titulo-estado"></h2>
       <p class="acogida-estado"></p>
       <div class="bloque-evangelio">
@@ -834,7 +847,9 @@
     </div>
 
     <div id="screen-ansioso" class="screen">
-      <button class="btn-back-path" onclick="changeScreen('screen-path-detail')">⬅</button>
+      <button class="btn-back-path btn-volver-img" onclick="changeScreen('screen-path-detail')" aria-label="Volver">
+  <img src="assets/imagen/btnVolver.png" alt="Volver">
+</button>
       <h2 class="titulo-estado"></h2>
       <p class="acogida-estado"></p>
       <div class="bloque-evangelio">
@@ -854,7 +869,9 @@
     </div>
 
     <div id="screen-preocupado" class="screen">
-      <button class="btn-back-path" onclick="changeScreen('screen-path-detail')">⬅</button>
+      <button class="btn-back-path btn-volver-img" onclick="changeScreen('screen-path-detail')" aria-label="Volver">
+  <img src="assets/imagen/btnVolver.png" alt="Volver">
+</button>
       <h2 class="titulo-estado"></h2>
       <p class="acogida-estado"></p>
       <div class="bloque-evangelio">
@@ -874,7 +891,9 @@
     </div>
 
     <div id="screen-en-paz" class="screen">
-      <button class="btn-back-path" onclick="changeScreen('screen-path-detail')">⬅</button>
+      <button class="btn-back-path btn-volver-img" onclick="changeScreen('screen-path-detail')" aria-label="Volver">
+  <img src="assets/imagen/btnVolver.png" alt="Volver">
+</button>
       <h2 class="titulo-estado"></h2>
       <p class="acogida-estado"></p>
       <div class="bloque-evangelio">
@@ -895,7 +914,9 @@
 
     <!-- PANTALLA NUEVA DEL CAMINO DE EMAÚS -->
     <div id="screen-emaus" class="screen header">
-      <button class="btn-back-path" onclick="changeScreen('screen-path-detail')">⬅</button>
+      <button class="btn-back-path btn-volver-img" onclick="changeScreen('screen-path-detail')" aria-label="Volver">
+  <img src="assets/imagen/btnVolver.png" alt="Volver">
+</button>
       <div class="header-emaus">
         <h1 class="brand-title text-gold text-shadow" 
             data-es="El Camino de Emaús" 
@@ -952,8 +973,8 @@
     <div id="screen-promesa" class="screen">
       <div class="app-container path-theme">
         <header class="main-header">
-          <button class="btn-back-path" onclick="changeScreen('screen-path-detail')">
-            ⬅
+          <button class="btn-back-path btn-volver-img" onclick="changeScreen('screen-path-detail')" aria-label="Volver">
+            <img src="assets/imagen/btnVolver.png" alt="Volver">
           </button>
           <h1 class="brand-title text-gold text-shadow" 
               data-es="LA ESCALERA DE LA PROMESA" 
@@ -1031,8 +1052,8 @@
 <div id="screen-peldaño-detalle" class="screen">
   <div class="app-container path-theme">
     <header class="main-header">
-      <button class="btn-back-path" onclick="changeScreen('screen-promesa')">
-        ⬅
+      <button class="btn-back-path btn-volver-img" onclick="changeScreen('screen-promesa')" aria-label="Volver">
+        <img src="assets/imagen/btnVolver.png" alt="Volver">  
       </button>
       <h1 class="brand-title text-gold" id="titulo-peldaño-detalle">
         Peldaño
@@ -1062,8 +1083,8 @@
     <div id="screen-emaus-detalle" class="screen">
       <div class="app-container path-theme">
         <header class="main-header">
-          <button class="btn-back-path" onclick="changeScreen('screen-emaus')">
-            ⬅
+          <button class="btn-back-path btn-volver-img" onclick="changeScreen('screen-emaus')" aria-label="Volver">
+            <img src="assets/imagen/btnVolver.png" alt="Volver">    
           </button>
           <h1 class="brand-title text-gold" id="titulo-emaus-detalle">
             Paso de Emaús
@@ -1099,6 +1120,9 @@
     <!-- Pantalla de Búsqueda -->
     <section id="screen-buscar" class="screen">
       <div class="search-container">
+        <button class="btn-back btn-volver-img" onclick="changeScreen('screen-main')" aria-label="Volver">
+  <img src="assets/imagen/btnVolver.png" alt="Volver">
+</button>
         <h2 class="text-gold text-shadow" 
             data-es="Buscar en las Escrituras" 
             data-en="Search the Scriptures" 
@@ -1140,7 +1164,9 @@
     <!-- PANTALLA / MODAL DE IDIOMA -->
     <div id="screen-idioma" class="screen">
   <div class="idioma-header">
-    <button class="btn-back" id="btn-volver-idioma">⬅</button>
+    <button class="btn-back btn-volver-img" id="btn-volver-idioma" aria-label="Volver">
+  <img src="assets/imagen/btnVolver.png" alt="Volver">
+</button>
     <h2
       class="text-gold text-shadow"
       style="font-family: var(--font-roman); margin-bottom: 0;"
@@ -1196,7 +1222,9 @@
     <!-- PANTALLA / MODAL DE SUGERIR ENLACES -->
     <div id="screen-sugerir" class="screen">
       <div style="max-width: 500px; margin: 0 auto; text-align: center">
-        <button class="btn-back" id="btn-volver-sugerir">⬅</button>
+        <button class="btn-back btn-volver-img" id="btn-volver-sugerir" aria-label="Volver">
+  <img src="assets/imagen/btnVolver.png" alt="Volver">
+</button>
 
 <h2 class="text-gold" style="font-family: var(--font-roman); margin-bottom: 15px;" data-es="Enlaces de Interés" data-en="Links of Interest" data-pt="Links de Interesse">Enlaces de Interés</h2>
 
@@ -1471,14 +1499,14 @@
             </p>
 
             <p
-              data-es="Somos una iniciativa laical en constante revisión y discernimiento. No pretendemos reemplazar la vida parroquial ni el acompañamiento de los pastores; al contrario, deseamos ser un puente humilde que te acerque a Cristo, a la Iglesia, a sus sacramentos y a la comunidad que te recibe."
-              data-en="We are a lay initiative in constant review and discernment. We do not pretend to replace parish life or the accompaniment of pastors; on the contrary, we wish to be a humble bridge that brings you closer to Christ, the Church, its sacraments, and the community that welcomes you."
-              data-pt="Somos uma iniciativa leiga em constante revisão e discernimento. Não pretendemos substituir a vida paroquial nem o acompanhamento dos pastores; pelo contrário, desejamos ser uma ponte humilde que o aproxime de Cristo, da Igreja, de seus sacramentos e da comunidade que o acolhe."
+              data-es="Somos una iniciativa laical en constante revisión y discernimiento. No pretendemos reemplazar la vida parroquial ni el acompañamiento de los pastores; al contrario, deseamos ser un puente humilde que te acerque a Cristo, a la Iglesia Universal, a sus sacramentos y a la comunidad que te recibe."
+              data-en="We are a lay initiative in constant review and discernment. We do not pretend to replace parish life or the accompaniment of pastors; on the contrary, we wish to be a humble bridge that brings you closer to Christ, the Church Universal, its sacraments, and the community that welcomes you."
+              data-pt="Somos uma iniciativa leiga em constante revisão e discernimento. Não pretendemos substituir a vida paroquial nem o acompanhamento dos pastores; pelo contrário, desejamos ser uma ponte humilde que o aproxime de Cristo, da Igreja Universal, de seus sacramentos e da comunidade que o acolhe."
             >
               Somos una iniciativa laical en constante revisión y
               discernimiento. No pretendemos reemplazar la vida parroquial ni el
               acompañamiento de los pastores; al contrario, deseamos ser un
-              puente humilde que te acerque a Cristo, a la Iglesia, a sus
+              puente humilde que te acerque a Cristo, a la Iglesia Universal, a sus
               sacramentos y a la comunidad que te recibe.
             </p>
 
@@ -1930,7 +1958,9 @@
 <!-- Vista del Asistente de Apoyo -->
     <div id="screen-asistente" class="screen">
       <div class="asistente-header">
-        <button class="btn-back" onclick="changeScreen('screen-main')">⬅</button>
+<button class="btn-back btn-volver-img" onclick="changeScreen('screen-main')" aria-label="Volver">
+  <img src="assets/imagen/btnVolver.png" alt="Volver">
+</button>
         <h2 class="brand-title text-gold text-shadow" style="font-family: var(--font-roman); margin-bottom: 0; ">
   <i class="fas fa-comment-dots"></i>
   <span data-es="Asistente" data-en="Support" data-pt="Assistente">Asistente</span>
