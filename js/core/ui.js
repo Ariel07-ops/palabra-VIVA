@@ -17,11 +17,17 @@ export function changeScreen(screenToShow) {
   // Frenar audio de speechSynthesis si cambia de pantalla
   if ("speechSynthesis" in window) {
     window.speechSynthesis.cancel();
+    if (typeof window.resetAudioState === "function") {
+      window.resetAudioState();
+    }
+
     if (typeof window.estaReproduciendo !== "undefined")
       window.estaReproduciendo = false;
     if (typeof window.estaPausado !== "undefined") window.estaPausado = false;
     const btnAudio = document.getElementById("bible-audio-trigger");
-    if (btnAudio) btnAudio.innerHTML = '<i class="fas fa-volume-up"></i>';
+    if (btnAudio)
+      btnAudio.innerHTML =
+        '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4.03v8.05A4.5 4.5 0 0 0 16.5 12zm-2.5-9v2.06a7 7 0 0 1 0 13.88V21a9 9 0 0 0 0-18z"/></svg> Escuchar';
     document
       .querySelectorAll(".expanded-full")
       .forEach((el) => el.classList.remove("expanded-full"));

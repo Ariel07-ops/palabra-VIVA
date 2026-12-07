@@ -5071,6 +5071,42 @@ body.modo-sepia .icono-menu-oro {
   visibility: hidden !important;
 }
 
+.pv-globo-ayuda {
+  position: absolute;
+  width: max-content;
+  max-width: min(210px, 55vw);
+  background: rgba(22, 22, 22, 0.98);
+  color: #f5f5f5;
+  border: 1px solid #d4af37;
+  border-radius: 8px;
+  padding: 6px 9px;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  text-align: left;
+  z-index: 999;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.75);
+  cursor: pointer;
+}
+
+/* Uno hacia arriba */
+#tooltip-fibron {
+  bottom: calc(100% + 8px);
+  top: auto;
+  right: 0;
+  left: auto;
+}
+
+/* El otro hacia abajo */
+#tooltip-bitacora {
+  top: calc(100% + 8px);
+  bottom: auto;
+  right: 0;
+  left: auto;
+}
+
+.pv-globo-ayuda.oculto {
+  display: none !important;
+}
 /* Efecto de brillo que recorre el elemento */
 .enlace-capitulo-indice::after {
   content: "";
@@ -5402,4 +5438,11 @@ body.modo-sepia #screen-cuaderno button {
   border-radius: 50%;
   display: block;
   pointer-events: none;
+}
+svg[aria-hidden="true"] {
+  width: 1em;
+  height: 1em;
+  display: inline-block;
+  vertical-align: -0.15em;
+  flex-shrink: 0;
 }

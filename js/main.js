@@ -292,3 +292,155 @@ function actualizarTooltipSubrayados(aleatorio = false) {
     iniciarBienvenida();
   }
 })();
+// === Tooltips Fibrón y Bitácora + botón relanzar desde Guía ===
+(function () {
+  const timersGlobos = new WeakMap();
+
+  function ocultarGlobo(el) {
+    if (!el) return;
+    el.classList.add("oculto");
+    el.style.display = "none";
+    const t = timersGlobos.get(el);
+    if (t) {
+      clearTimeout(t);
+      timersGlobos.delete(el);
+    }
+  }
+
+  function mostrarGlobo(el, duracionMs = 18000) {
+    if (!el) return;
+    ocultarGlobo(el);
+    if (el.parentElement && !el.parentElement.style.position) {
+      el.parentElement.style.position = "relative";
+    }
+    el.classList.remove("oculto");
+    el.style.display = "block";
+
+    const t = setTimeout(() => {
+      ocultarGlobo(el);
+    }, duracionMs);
+    timersGlobos.set(el, t);
+  }
+
+  function activarTooltipsLectura({ forzar = false } = {}) {
+    const globoFibron = document.getElementById("tooltip-fibron");
+    const globoBitacora = document.getElementById("tooltip-bitacora");
+
+    if (forzar) {
+      localStorage.removeItem("pv_tooltip_lectura_visto");
+      localStorage.removeItem("pv_tooltip_versiculos_visto");
+    }
+
+    if (
+      localStorage.getItem("pv_tooltip_lectura_visto") === "true" &&
+      !forzar
+    ) {
+      ocultarGlobo(globoFibron);
+      ocultarGlobo(globoBitacora);
+      return;
+    }
+
+    [globoFibron, globoBitacora].forEach((globo) => {
+      if (!globo) return;
+      mostrarGlobo(globo);
+      globo.onclick = (ev) => {
+        ev.stopPropagation();
+        ocultarGlobo(globo);
+        const quedanVisibles = [globoFibron, globoBitacora].some(
+          (g) => g && !g.classList.contains("oculto"),
+        );
+        if (!quedanVisibles) {
+          localStorage.setItem("pv_tooltip_lectura_visto", "true");
+        }
+      };
+    });
+
+    if (typeof actualizarTooltipSubrayados === "function") {
+      actualizarTooltipSubrayados();
+    }
+  }
+
+  window.activarTooltipsLectura = activarTooltipsLectura;
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const btnFibron = document.getElementById("btn-toggle-fibron");
+    const btnBitacora = document.getElementById("btn-cuaderno-lectura");
+    const globoFibron = document.getElementById("tooltip-fibron");
+    const globoBitacora = document.getElementById("tooltip-bitacora");
+
+    if (btnFibron) {
+      btnFibron.addEventListener("click", () => ocultarGlobo(globoFibron));
+    }
+    if (btnBitacora) {
+      btnBitacora.addEventListener("click", () => ocultarGlobo(globoBitacora));
+    }
+
+    // Por defecto empiezan ocultos hasta que se disparen
+    ocultarGlobo(globoFibron);
+    ocultarGlobo(globoBitacora);
+
+    const btnVerTooltips = document.getElementById(
+      "btn-ver-tooltips-nuevamente",
+    );
+    if (btnVerTooltips) {
+      btnVerTooltips.addEventListener("click", () => {
+        // Excluimos explícitamente el tooltip superior del asistente
+        const btnAsistente = document.getElementById("btn-asistente-home");
+        if (btnAsistente) {
+          btnAsistente.classList.add("ocultar-tooltip");
+        }
+
+        if (typeof changeScreen === "function") {
+          changeScreen("screen-lectura");
+        }
+
+        setTimeout(() => {
+          activarTooltipsLectura({ forzar: true });
+        }, 120);
+      });
+    }
+  });
+})();
+(function () {
+  function mostrarGlobosLectura() {
+    const ids = ["tooltip-fibron", "tooltip-bitacora"];
+    ids.forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (el.parentElement) {
+        el.parentElement.style.position = "relative";
+      }
+      el.classList.remove("oculto");
+      el.style.setProperty("display", "block", "important");
+
+      el.onclick = (ev) => {
+        ev.stopPropagation();
+        el.classList.add("oculto");
+        el.style.setProperty("display", "none", "important");
+      };
+    });
+  }
+
+  window.mostrarGlobosLectura = mostrarGlobosLectura;
+
+  document.addEventListener("click", (ev) => {
+    const target = ev.target.closest(
+      "#btn-ver-tooltips-nuevamente, [data-accion='ver-tooltips'], .btn-ver-tooltips",
+    );
+    if (!target) return;
+
+    // Excluimos el tooltip del asistente
+    const btnAsistente = document.getElementById("btn-asistente-home");
+    if (btnAsistente) {
+      btnAsistente.classList.add("ocultar-tooltip");
+    }
+
+    if (typeof changeScreen === "function") {
+      changeScreen("screen-lectura");
+    }
+
+    setTimeout(() => {
+      mostrarGlobosLectura();
+    }, 150);
+  });
+})();

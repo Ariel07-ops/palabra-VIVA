@@ -563,10 +563,21 @@ export function leerTextoDirecto(textoParaLeer) {
     return;
   }
   window.speechSynthesis.cancel();
+
+  const idiomaApp =
+    window.idiomaActual || localStorage.getItem("pv_idioma") || "es";
+
+  const configLang = {
+    es: "es-ES",
+    en: "en-US",
+    pt: "pt-BR",
+  };
+
   const utterance = new SpeechSynthesisUtterance(textoParaLeer);
-  utterance.lang = "es-ES";
-  utterance.rate = 0.82; // Más pausado y reflexivo
-  utterance.pitch = 0.95; // Tono cálido
+  utterance.lang = configLang[idiomaApp] || "es-ES";
+  utterance.rate = 0.82;
+  utterance.pitch = 0.95;
+
   window.speechSynthesis.speak(utterance);
 }
 

@@ -397,7 +397,7 @@
       aria-label="Escuchar lectura"
       style="background: rgba(212, 175, 55, 0.2); border: 1px solid var(--gold); color: #fff; padding: 5px 8px; border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; font-size: 0.8rem; flex-shrink: 0;"
     >
-      <i class="fas fa-volume-up"></i>
+      '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4.03v8.05A4.5 4.5 0 0 0 16.5 12zm-2.5-9v2.06a7 7 0 0 1 0 13.88V21a9 9 0 0 0 0-18z"/></svg> Escuchar'
     </button>
 
     
@@ -425,6 +425,15 @@
       >
         <i class="fas fa-highlighter" style="color: var(--gold);"></i>
       </button>
+      <span
+  id="tooltip-fibron"
+  class="pv-globo-ayuda oculto"
+  data-es="Fibrón: marcá y resaltá versículos con distintos colores y accedé a tu carpetita."
+  data-en="Highlighter: mark and highlight verses in different colors and open your folder."
+  data-pt="Marca-texto: marque e destaque versículos em várias cores e acesse sua pasta."
+>
+  Fibrón: marcá y resaltá versículos con distintos colores y accedé a tu carpetita.
+</span>
 
       <!-- Paleta flotante de colores -->
       <div
@@ -450,6 +459,7 @@
         <button class="btn-color-fibron" data-color="borrar" title="Borrar" style="background: #333; border: 1px solid #ff5555; color: #ff5555; width: 20px; height: 20px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.65rem; outline: none;">
           <i class="fas fa-eraser"></i>
         </button>
+        
       </div>
     </div>
 
@@ -468,6 +478,7 @@
         border-radius: 6px;
         cursor: pointer;
         display: inline-flex;
+        position: relative;
         align-items: center;
         justify-content: center;
         font-size: 0.8rem;
@@ -476,6 +487,15 @@
     >
       <i class="fas fa-book-open"></i>
     </button>
+    <span
+  id="tooltip-bitacora"
+  class="pv-globo-ayuda oculto"
+  data-es="Acá en la Bitácora podés encontrar herramientas de estudio como notas, guía y glosario."
+  data-en="Here in the Study Log you can find study tools like notes, guide, and glossary."
+  data-pt="Aqui no Caderno de Estudo você encontra ferramentas como notas, guia e glossário."
+>
+  Acá en la Bitácora podés encontrar herramientas de estudio como notas, guía y glosario.
+</span>
 
     <!-- 6. Indicador A+ -->
     <div
@@ -1408,7 +1428,7 @@
         </a>
       </div>
     </div>
-   <!-- PANTALLA ACERCA DE -->
+   <!-- PANTALLA ACERCA DE PV-->
     <div id="screen-acerca" class="screen">
       <div class="app-container">
         <header class="main-header">
@@ -1524,6 +1544,94 @@
             >
               Todo lo que hacemos es para Él.
             </p>
+            <hr class="separador-suave" />
+
+            <div id="guia-uso-app" style="margin-top: 20px;">
+              <p
+                style="
+                  font-weight: bold;
+                  color: #d4af37;
+                  margin-top: 15px;
+                  margin-bottom: 8px;
+                  font-size: 1.1em;
+                "
+                class="text-gold text-shadow"
+                data-es="Guía rápida para usar la app"
+                data-en="Quick guide to using the app"
+                data-pt="Guia rápido para usar o app"
+              >
+                Guía rápida para usar la app
+              </p>
+
+              <p
+                data-es="Esta aplicación está pensada para acompañarte paso a paso sin complicaciones. Podés tocar con calma y explorar cada parte:"
+                data-en="This app is designed to guide you step by step without complications. Feel free to tap calmly and explore each section:"
+                data-pt="Este aplicativo foi pensado para acompanhar você passo a passo, sem complicações. Toque com calma e explore cada parte:"
+              >
+                Esta aplicación está pensada para acompañarte paso a paso sin complicaciones. Podés tocar con calma y explorar cada parte:
+              </p>
+
+              <ul>
+                <li>
+                  <strong class="text-gold text-shadow" data-es="Lectura y búsqueda:" data-en="Reading and search:" data-pt="Leitura e busca:">Lectura y búsqueda:</strong>
+                  <span class="text-silver text-shadow"
+                        data-es="Desde el menú podés abrir La Santa Biblia, buscar un versículo o cambiar el idioma cuando lo necesites."
+                        data-en="From the menu you can open the Holy Bible, search for a verse, or change the language whenever needed."
+                        data-pt="Pelo menu você pode abrir a Bíblia Sagrada, buscar um versículo ou mudar o idioma quando precisar.">
+                    Desde el menú podés abrir La Santa Biblia, buscar un versículo o cambiar el idioma cuando lo necesites.
+                  </span>
+                </li>
+                <li>
+                  <strong class="text-gold text-shadow" data-es="Letra más cómoda:" data-en="More comfortable text size:" data-pt="Tamanho de letra mais confortável:">Letra más cómoda:</strong>
+                  <span class="text-silver text-shadow"
+                        data-es="Si necesitás ver más grande, entrá en Herramientas y Lectura y ajustá el tamaño de letra de la Biblia a tu gusto."
+                        data-en="If you need larger text, go to Study and Reading Tools and adjust the font size in Bible to your liking."
+                        data-pt="Se precisar ler maior, entre em Ferramentas de Estudo e Leitura e ajuste o tamanho da letra da Bíbia como preferir.">
+                    Si necesitás ver más grande, entrá en Herramientas y Lectura y ajustá el tamaño de letra de la Biblia a tu gusto.
+                  </span>
+                </li>
+                <li>
+                  <strong class="text-gold text-shadow" data-es="Fibrón y Bitácora:" data-en="Highlighter and Study Log:" data-pt="Marca-texto e Caderno de Estudo:">Fibrón y Bitácora:</strong>
+                  <span class="text-silver text-shadow"
+                        data-es="Usá el fibrón para resaltar pasajes importantes y anotá tus reflexiones en la Bitácora para tenerlas siempre a mano."
+                        data-en="Use the highlighter to mark important passages and write your reflections in the Study Log to keep them handy."
+                        data-pt="Use o marca-texto para destacar passagens importantes e anote suas reflexões no Caderno de Estudo para ter tudo à mão.">
+                    Usá el fibrón para resaltar pasajes importantes y anotá tus reflexiones en la Bitácora para tenerlas siempre a mano.
+                  </span>
+                </li>
+                <li>
+                  <strong class="text-gold text-shadow" data-es="Asistente y micrófono:" data-en="Assistant and microphone:" data-pt="Assistente e microfone:">Asistente y micrófono:</strong>
+                  <span class="text-silver text-shadow"
+                        data-es="El Asistente ofrece guías por temas. Si usás el micrófono, tocalo una vez (no hace falta mantenerlo apretado como en WhatsApp) y verificá que el navegador tenga permiso."
+                        data-en="The Assistant offers topic guides. If you use the microphone, tap it once (no need to hold it down like in WhatsApp) and make sure the browser has permission."
+                        data-pt="O Assistente oferece guias por temas. Se usar o microfone, toque uma vez (não precisa segurar como no WhatsApp) e veja se o navegador tem permissão.">
+                    El Asistente ofrece guías por temas. Si usás el micrófono, tocalo una vez (no hace falta mantenerlo apretado como en WhatsApp) y verificá que el navegador tenga permiso.
+                  </span>
+                </li>
+              </ul>
+
+              <div style="margin-top: 18px; text-align: center;">
+                <button
+                  type="button"
+                  id="btn-ver-tooltips-nuevamente"
+                  style="
+                    background: rgba(212, 175, 55, 0.14);
+                    color: #d4af37;
+                    border: 1px solid #d4af37;
+                    border-radius: 8px;
+                    padding: 10px 16px;
+                    font-size: 1rem;
+                    font-weight: bold;
+                    cursor: pointer;
+                  "
+                  data-es="Ver ayudas en pantalla nuevamente"
+                  data-en="Show screen tips again"
+                  data-pt="Ver dicas na tela novamente"
+                >
+                  Ver ayudas en pantalla nuevamente
+                </button>
+              </div>
+            </div>
             <!-- Sección de Copyright y Licencia Creative Commons -->
 <div class="seccion-copyright" style="text-align: center; padding: 20px; color: #cccccc; font-family: inherit;">
   <p style="margin-bottom: 10px;">

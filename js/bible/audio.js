@@ -62,7 +62,8 @@ export function ejecutarLecturaVoz() {
     estaReproduciendo = false;
     resetAudioState();
     if (btnAudio) {
-      btnAudio.innerHTML = '<i class="fas fa-volume-up"></i> Escuchar';
+      btnAudio.innerHTML =
+        '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4.03v8.05A4.5 4.5 0 0 0 16.5 12zm-2.5-9v2.06a7 7 0 0 1 0 13.88V21a9 9 0 0 0 0-18z"/></svg> Escuchar';
     }
     return;
   }
@@ -100,12 +101,17 @@ export function ejecutarLecturaVoz() {
 
   estaReproduciendo = true;
   if (btnAudio) {
-    btnAudio.innerHTML = '<i class="fas fa-stop"></i> Detener';
+    btnAudio.innerHTML =
+      '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4.03v8.05A4.5 4.5 0 0 0 16.5 12zm-2.5-9v2.06a7 7 0 0 1 0 13.88V21a9 9 0 0 0 0-18z"/></svg> Detener';
   }
 
   // 4. Delegamos la reproducción por frases al núcleo unificado (voz.js)
   if (typeof hablarTextoPorFrases === "function") {
-    hablarTextoPorFrases(textoLimpio, { libro, capitulo });
+    hablarTextoPorFrases(
+      textoLimpio,
+      { libro, capitulo },
+      { contexto: "biblia" },
+    );
   } else {
     console.error("No se encontró la función hablarTextoPorFrases en voz.js");
   }
@@ -146,7 +152,7 @@ async function activarPantallaNegraBiblia() {
 
     overlay.innerHTML = `
       <div style="text-align: center; opacity: 0.8;">
-        <i class="fas fa-moon" style="font-size: 2.5rem; margin-bottom: 15px;"></i>
+        '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width: 2.5rem; height: 2.5rem; margin-bottom: 15px;"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5z"/></svg>'
         <p style="font-size: 1rem; margin: 0;">Tocá la pantalla para volver</p>
       </div>
     `;

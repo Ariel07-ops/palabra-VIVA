@@ -60,7 +60,8 @@ export function resetAudioState() {
 
   const btnAudio = document.getElementById("bible-audio-trigger");
   if (btnAudio) {
-    btnAudio.innerHTML = '<i class="fas fa-volume-up"></i> Escuchar';
+    btnAudio.innerHTML =
+      '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4.03v8.05A4.5 4.5 0 0 0 16.5 12zm-2.5-9v2.06a7 7 0 0 1 0 13.88V21a9 9 0 0 0 0-18z"/></svg> Escuchar';
     btnAudio.classList.remove("titilando");
   }
 
@@ -129,7 +130,7 @@ configurarMediaSession();
 // ======================
 // LECTURA POR FRASES (capítulo actual)
 // ======================
-export function hablarTextoPorFrases(textoLimpio, meta = {}) {
+export function hablarTextoPorFrases(textoLimpio, meta = {}, opciones = {}) {
   if (!("speechSynthesis" in window) || !textoLimpio) return;
 
   resetAudioState();
@@ -138,7 +139,7 @@ export function hablarTextoPorFrases(textoLimpio, meta = {}) {
     desactivarModoFibron();
   }
 
-  // Guardar meta para MediaSession y next/prev
+  // Guardar meta solo si viene de la Biblia
   if (meta.libro) window.pvAudioEstado.libro = meta.libro;
   if (meta.capitulo) window.pvAudioEstado.capitulo = meta.capitulo;
 
@@ -158,27 +159,31 @@ export function hablarTextoPorFrases(textoLimpio, meta = {}) {
   const configIdioma = CONFIG_IDIOMAS_VOZ[idiomaApp] || CONFIG_IDIOMAS_VOZ.es;
   const vozSeleccionada = obtenerVozPorIdioma(idiomaApp);
 
+  // Flag clave: solo la Biblia puede activar el modo continuo
+  const esLecturaBiblia = opciones.contexto === "biblia";
+
   function reproducirSiguienteFrase() {
     if (!estaReproduciendo || indiceFrase >= frasesActuales.length) {
-      // Terminó el capítulo
+      // Terminó
       estaReproduciendo = false;
       if (btnAudio)
-        btnAudio.innerHTML = '<i class="fas fa-volume-up"></i> Escuchar';
+        btnAudio.innerHTML =
+          '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4.03v8.05A4.5 4.5 0 0 0 16.5 12zm-2.5-9v2.06a7 7 0 0 1 0 13.88V21a9 9 0 0 0 0-18z"/></svg> Escuchar';
       if ("mediaSession" in navigator)
         navigator.mediaSession.playbackState = "none";
 
-      // --- BYPASS: MODO CONTINUO ---
-      // --- BYPASS: MODO CONTINUO ---
-      const modoContinuo = localStorage.getItem("pv_modo_continuo") === "true";
-      if (modoContinuo && typeof window.irAlSiguienteCapitulo === "function") {
-        setTimeout(() => {
-          window.irAlSiguienteCapitulo(true); // Salta al capítulo siguiente
-
-          const btnAudio = document.getElementById("bible-audio-trigger");
-          if (btnAudio) {
-            btnAudio.click();
-          }
-        }, 900);
+      // --- SOLO si es Biblia y tiene modo continuo ---
+      if (esLecturaBiblia) {
+        const modoContinuo =
+          localStorage.getItem("pv_modo_continuo") === "true";
+        if (
+          modoContinuo &&
+          typeof window.irAlSiguienteCapitulo === "function"
+        ) {
+          setTimeout(() => {
+            window.irAlSiguienteCapitulo(true);
+          }, 900);
+        }
       }
       return;
     }
@@ -208,7 +213,6 @@ export function hablarTextoPorFrases(textoLimpio, meta = {}) {
     window.speechSynthesis.speak(utteranceActual);
   }
 
-  // Pequeño delay para evitar bugs de cancelación
   setTimeout(() => reproducirSiguienteFrase(), 150);
 }
 
