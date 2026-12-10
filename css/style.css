@@ -5439,10 +5439,116 @@ body.modo-sepia #screen-cuaderno button {
   display: block;
   pointer-events: none;
 }
+
 svg[aria-hidden="true"] {
   width: 1em;
   height: 1em;
   display: inline-block;
   vertical-align: -0.15em;
   flex-shrink: 0;
+}
+
+/* Título y subtítulo centrados debajo del botón de volver sin que los corra */
+.main-header .brand-title {
+  clear: both;
+  display: block;
+  width: 100%;
+  margin: 4px auto 0;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.main-header .header-statement {
+  clear: both;
+  display: block;
+  width: 100%;
+  margin: 4px auto 0;
+  text-align: center;
+  line-height: 1.35;
+}
+
+/* Ajuste específico en #screen-capitulos para que el botón Intro no pise el título */
+#screen-capitulos .main-header {
+  position: relative;
+}
+
+#screen-capitulos .main-header .brand-title {
+  padding-right: 68px;
+}
+
+#screen-capitulos .main-header .btn-intro-libro {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  white-space: nowrap;
+}
+
+@media (max-width: 420px) {
+  #screen-capitulos .main-header .brand-title {
+    font-size: 1.15rem;
+    padding-right: 64px;
+  }
+
+  #screen-capitulos .main-header .btn-intro-libro {
+    padding: 4px 9px;
+    font-size: 0.74rem;
+  }
+}
+/* Centra el texto del título en capítulos compensando el espacio del botón Intro */
+#screen-capitulos .main-header #titulo-libro-seleccionado.brand-title {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding-left: 56px; /* compensa el ancho del botón volver a la izquierda */
+  padding-right: 76px; /* reserva espacio para el botón Intro a la derecha */
+  text-align: center !important;
+  margin: 4px auto 0;
+}
+
+@media (max-width: 420px) {
+  #screen-capitulos .main-header #titulo-libro-seleccionado.brand-title {
+    padding-left: 52px;
+    padding-right: 68px;
+  }
+}
+/* =========================================================
+   ORDEN LIMPIO PARA ENCABEZADO DE CAMINO DE EMAÚS (.header-emaus)
+   ========================================================= */
+#screen-emaus .btn-back-path.btn-volver-img {
+  float: none !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  min-width: 52px;
+  padding: 0 !important;
+  margin: 0 0 8px 0 !important;
+  vertical-align: middle;
+}
+#screen-emaus .header-emaus {
+  display: block;
+  width: 100%;
+  clear: both;
+  text-align: center;
+}
+
+#screen-emaus .header-emaus h1.brand-title {
+  display: block;
+  width: 100%;
+  margin: 0 auto 4px auto;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  text-align: center !important;
+  box-sizing: border-box;
+}
+
+#screen-emaus .header-emaus h2.text-italic.text-silver {
+  display: block;
+  width: 100%;
+  margin: 0 auto;
+  padding-left: 8px;
+  padding-right: 8px;
+  text-align: center !important;
+  box-sizing: border-box;
 }
