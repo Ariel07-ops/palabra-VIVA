@@ -149,7 +149,8 @@ export function hablarTextoPorFrases(textoLimpio, meta = {}, opciones = {}) {
 
   const btnAudio = document.getElementById("bible-audio-trigger");
   if (btnAudio) {
-    btnAudio.innerHTML = '<i class="fas fa-stop"></i> Detener';
+    btnAudio.innerHTML =
+      '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width: 1em; height: 1em; display: inline-block; vertical-align: -0.15em;">​<path d="M6 5h12a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"> </path>​</svg>';
   }
 
   actualizarMediaSession(meta.libro || "Palabra Viva", meta.capitulo);

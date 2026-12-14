@@ -1,4 +1,4 @@
-const CACHE_NAME = "palabra-viva-v32";
+const CACHE_NAME = "palabra-viva-v33";
 
 const urlsToCache = [
   "./",
