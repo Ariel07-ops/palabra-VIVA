@@ -365,8 +365,27 @@ export function mostrarPortadaCuaderno() {
 }
 
 // --- CONTROL DE ORIGEN Y RETORNO INTELIGENTE DE BITÁCORA ---
+function cerrarModalHerramientasSiEstaAbierto() {
+  const modal = document.getElementById("modal-herramientas");
+  if (!modal) return;
+
+  const estaAbierto =
+    modal.style.display !== "none" &&
+    getComputedStyle(modal).display !== "none";
+
+  if (!estaAbierto) return;
+
+  if (typeof window.cerrarModalHerramientas === "function") {
+    window.cerrarModalHerramientas();
+  } else {
+    modal.style.display = "none";
+  }
+}
+
 // Abrir la bitácora guardando explícitamente el origen
 export function abrirLibretaEstudio(origen = "main") {
+  cerrarModalHerramientasSiEstaAbierto();
+
   // Guardamos el origen en una variable o directamente en el dataset de la pantalla
   const screenCuaderno = document.getElementById("screen-cuaderno");
   if (screenCuaderno) {

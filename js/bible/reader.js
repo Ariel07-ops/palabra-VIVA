@@ -83,7 +83,189 @@ const MAPEO_ABBREV_CANON = {
   Jd: "Judas",
   Ap: "Apocalipsis",
 };
+// Mapeo de nombres del JSON → nombres oficiales del CANON (español)
+const MAPEO_NOMBRE_A_CANON = {
+  // Ya en español / variantes PT-EN
+  Génesis: "Génesis",
+  Éxodo: "Éxodo",
+  Levítico: "Levítico",
+  Números: "Números",
+  Deuteronomio: "Deuteronomio",
+  Josué: "Josué",
+  Jueces: "Jueces",
+  Rut: "Rut",
+  "1 Samuel": "1 Samuel",
+  "2 Samuel": "2 Samuel",
+  "1 Reyes": "1 Reyes",
+  "2 Reyes": "2 Reyes",
+  "1 Crónicas": "1 Crónicas",
+  "2 Crónicas": "2 Crónicas",
+  Esdras: "Esdras",
+  Nehemías: "Nehemías",
+  Tobías: "Tobías",
+  Judit: "Judit",
+  Ester: "Ester",
+  "1 Macabeos": "1 Macabeos",
+  "2 Macabeos": "2 Macabeos",
+  Job: "Job",
+  Salmos: "Salmos",
+  Proverbios: "Proverbios",
+  Eclesiastés: "Eclesiastés",
+  "Cantar de los Cantares": "Cantar de los Cantares",
+  Sabiduría: "Sabiduría",
+  Eclesiástico: "Eclesiástico",
+  Isaías: "Isaías",
+  Jeremías: "Jeremías",
+  Lamentaciones: "Lamentaciones",
+  Baruc: "Baruc",
+  Ezequiel: "Ezequiel",
+  Daniel: "Daniel",
+  Oseas: "Oseas",
+  Joel: "Joel",
+  Amós: "Amós",
+  Abdías: "Abdías",
+  Jonás: "Jonás",
+  Miqueas: "Miqueas",
+  Nahúm: "Nahúm",
+  Nahún: "Nahúm",
+  Habacuc: "Habacuc",
+  Sofonías: "Sofonías",
+  Hageo: "Hageo",
+  Ageo: "Hageo",
+  Zacarías: "Zacarías",
+  Malaquías: "Malaquías",
+  Mateo: "Mateo",
+  Marcos: "Marcos",
+  Lucas: "Lucas",
+  Juan: "Juan",
+  Hechos: "Hechos",
+  Romanos: "Romanos",
+  "1 Corintios": "1 Corintios",
+  "2 Corintios": "2 Corintios",
+  Gálatas: "Gálatas",
+  Efesios: "Efesios",
+  Filipenses: "Filipenses",
+  Colosenses: "Colosenses",
+  "1 Tesalonicenses": "1 Tesalonicenses",
+  "2 Tesalonicenses": "2 Tesalonicenses",
+  "1 Timoteo": "1 Timoteo",
+  "2 Timoteo": "2 Timoteo",
+  Tito: "Tito",
+  Filemón: "Filemón",
+  Hebreos: "Hebreos",
+  Santiago: "Santiago",
+  "1 Pedro": "1 Pedro",
+  "2 Pedro": "2 Pedro",
+  "1 Juan": "1 Juan",
+  "2 Juan": "2 Juan",
+  "3 Juan": "3 Juan",
+  Judas: "Judas",
+  Apocalipsis: "Apocalipsis",
 
+  // Nombres en inglés de SpaPlatense.json
+  Genesis: "Génesis",
+  Exodus: "Éxodo",
+  Leviticus: "Levítico",
+  Numbers: "Números",
+  Deuteronomy: "Deuteronomio",
+  Joshua: "Josué",
+  Judges: "Jueces",
+  Ruth: "Rut",
+  "I Samuel": "1 Samuel",
+  "II Samuel": "2 Samuel",
+  "I Kings": "1 Reyes",
+  "II Kings": "2 Reyes",
+  "I Chronicles": "1 Crónicas",
+  "II Chronicles": "2 Crónicas",
+  Ezra: "Esdras",
+  Nehemiah: "Nehemías",
+  Tobit: "Tobías",
+  Judith: "Judit",
+  Esther: "Ester",
+  Psalms: "Salmos",
+  Proverbs: "Proverbios",
+  Ecclesiastes: "Eclesiastés",
+  "Song of Solomon": "Cantar de los Cantares",
+  Wisdom: "Sabiduría",
+  Sirach: "Eclesiástico",
+  Isaiah: "Isaías",
+  Jeremiah: "Jeremías",
+  Lamentations: "Lamentaciones",
+  Baruch: "Baruc",
+  Ezekiel: "Ezequiel",
+  Daniel: "Daniel",
+  Hosea: "Oseas",
+  Joel: "Joel",
+  Amos: "Amós",
+  Obadiah: "Abdías",
+  Jonah: "Jonás",
+  Micah: "Miqueas",
+  Nahum: "Nahúm",
+  Habakkuk: "Habacuc",
+  Zephaniah: "Sofonías",
+  Haggai: "Hageo",
+  Zechariah: "Zacarías",
+  Malachi: "Malaquías",
+  "I Maccabees": "1 Macabeos",
+  "II Maccabees": "2 Macabeos",
+  Matthew: "Mateo",
+  Mark: "Marcos",
+  Luke: "Lucas",
+  John: "Juan",
+  Acts: "Hechos",
+  Romans: "Romanos",
+  "I Corinthians": "1 Corintios",
+  "II Corinthians": "2 Corintios",
+  Galatians: "Gálatas",
+  Ephesians: "Efesios",
+  Philippians: "Filipenses",
+  Colossians: "Colosenses",
+  "I Thessalonians": "1 Tesalonicenses",
+  "II Thessalonians": "2 Tesalonicenses",
+  "I Timothy": "1 Timoteo",
+  "II Timothy": "2 Timoteo",
+  Titus: "Tito",
+  Philemon: "Filemón",
+  Hebrews: "Hebreos",
+  James: "Santiago",
+  "I Peter": "1 Pedro",
+  "II Peter": "2 Pedro",
+  "I John": "1 Juan",
+  "II John": "2 Juan",
+  "III John": "3 Juan",
+  Jude: "Judas",
+  "Revelation of John": "Apocalipsis",
+  Revelation: "Apocalipsis",
+};
+
+function normalizarConCanonOficial(jsonRaw, idioma) {
+  const versosPlanos = [];
+  const libros = jsonRaw.books || (Array.isArray(jsonRaw) ? jsonRaw : []);
+  const canonSet = new Set(CANON_COMPLETO);
+
+  void idioma;
+
+  libros.forEach((libro) => {
+    const nombreOriginal = libro.name || "";
+    const nombreOficial =
+      MAPEO_NOMBRE_A_CANON[nombreOriginal] || nombreOriginal;
+
+    if (!canonSet.has(nombreOficial)) return;
+
+    (libro.chapters || []).forEach((cap) => {
+      (cap.verses || []).forEach((v) => {
+        versosPlanos.push({
+          book_name: nombreOficial,
+          chapter: cap.chapter,
+          verse: v.verse,
+          text: v.text,
+        });
+      });
+    });
+  });
+
+  return versosPlanos;
+}
 // Diccionario de traducción para la interfaz de libros
 const LIBROS_TRADUCIDOS = {
   en: {
@@ -272,29 +454,6 @@ async function obtenerVersosNormalizados() {
   cacheBiblia.versos = versosNormalizados;
 
   return versosNormalizados;
-}
-
-function normalizarConCanonOficial(jsonRaw, idioma) {
-  const versosPlanos = [];
-
-  if (idioma === "es" || idioma === "en" || idioma === "pt") {
-    const libros = jsonRaw.books || (Array.isArray(jsonRaw) ? jsonRaw : []);
-    libros.forEach((libro, idx) => {
-      const nombreOficial = CANON_COMPLETO[idx] || libro.name;
-      (libro.chapters || []).forEach((cap) => {
-        (cap.verses || []).forEach((v) => {
-          versosPlanos.push({
-            book_name: nombreOficial,
-            chapter: cap.chapter,
-            verse: v.verse,
-            text: v.text,
-          });
-        });
-      });
-    });
-  }
-
-  return versosPlanos;
 }
 
 function obtenerNombreVisible(nombreLibroEsp) {
