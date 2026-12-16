@@ -701,6 +701,12 @@ export function verPestanaBitacora(nombre) {
       cargarIndiceNotas();
     }
   }
+  if (secGuia) {
+    secGuia.style.display = nombre === "guia" ? "block" : "none";
+    if (nombre === "guia") {
+      inicializarAcordeonesGuia();
+    }
+  }
   if (contenedorTabs) {
     const botones = contenedorTabs.querySelectorAll("button");
     const pestanasMap = ["notas", "guia", "glosario"];
@@ -720,7 +726,28 @@ export function verPestanaBitacora(nombre) {
     });
   }
 }
+function inicializarAcordeonesGuia() {
+  const secGuia = document.getElementById("sec-bitacora-guia");
+  if (!secGuia) return;
 
+  const acordeones = Array.from(secGuia.querySelectorAll("details"));
+  if (!acordeones.length) return;
+
+  acordeones.forEach((actual) => {
+    if (actual.dataset.acordeonListo === "1") return;
+    actual.dataset.acordeonListo = "1";
+
+    actual.addEventListener("toggle", () => {
+      if (!actual.open) return;
+
+      acordeones.forEach((otro) => {
+        if (otro !== actual && otro.open) {
+          otro.open = false;
+        }
+      });
+    });
+  });
+}
 // --- SISTEMA DE NOTAS CON ID ÚNICO Y RESPALDO JSON ---
 
 function generarIdNota() {

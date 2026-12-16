@@ -212,17 +212,47 @@ export async function aplicarSubrayadosCapitulo(nombreLibro, numeroCapitulo) {
   }
 }
 
-/* ==========================================================================
-  /* ==========================================================================
-   MÓDULO FIBRÓN / RESALTADOR PERSONAL Y BITÁCORA DE PASAJES
-   ========================================================================== */
-
 const STORAGE_KEY_RESALTADOS = "palabra_viva_resaltados";
 
-/**
- * Mapeo de nombres de color a fondos RGBA suaves para el texto
- */
 export function obtenerCodigoColorFibron(nombreColor) {
+  const esSepia =
+    document.body.classList.contains("modo-sepia") ||
+    document.documentElement.classList.contains("modo-sepia");
+
+  const esClaro =
+    document.body.classList.contains("light-mode") ||
+    document.documentElement.classList.contains("light-mode") ||
+    document.body.classList.contains("modo-claro") ||
+    document.documentElement.classList.contains("modo-claro");
+
+  if (esSepia) {
+    switch (nombreColor) {
+      case "verde":
+        return "rgba(46, 125, 50, 0.42)";
+      case "azul":
+        return "rgba(25, 118, 210, 0.38)";
+      case "rosa":
+        return "rgba(194, 24, 91, 0.36)";
+      case "amarillo":
+      default:
+        return "rgba(212, 160, 23, 0.45)";
+    }
+  }
+
+  if (esClaro) {
+    switch (nombreColor) {
+      case "verde":
+        return "rgba(46, 204, 113, 0.40)";
+      case "azul":
+        return "rgba(52, 152, 219, 0.38)";
+      case "rosa":
+        return "rgba(233, 30, 99, 0.35)";
+      case "amarillo":
+      default:
+        return "rgba(241, 196, 15, 0.45)";
+    }
+  }
+
   switch (nombreColor) {
     case "verde":
       return "rgba(46, 204, 113, 0.35)";
@@ -236,9 +266,6 @@ export function obtenerCodigoColorFibron(nombreColor) {
   }
 }
 
-/**
- * Obtiene la lista de versículos resaltados personalmente por el usuario
- */
 export function obtenerResaltadosPersonales() {
   try {
     const data = localStorage.getItem(STORAGE_KEY_RESALTADOS);
@@ -248,9 +275,6 @@ export function obtenerResaltadosPersonales() {
   }
 }
 
-/**
- * Guarda, cambia o quita un resaltado con el Fibrón
- */
 export function guardarResaltadoPersonal(
   nombreLibro,
   capitulo,
@@ -269,21 +293,17 @@ export function guardarResaltadoPersonal(
       Number(item.versiculo) === verNum,
   );
 
-  // Si eligió la Gomita de Borrar
   if (color === "borrar") {
     if (idx >= 0) {
-      lista.splice(idx, 1); // Lo elimina de la lista
+      lista.splice(idx, 1);
     }
   } else if (idx >= 0) {
-    // Si ya existía y tocó EXACTAMENTE el mismo color, actúa como borrado (toggle)
     if (lista[idx].color === color) {
       lista.splice(idx, 1);
     } else {
-      // Si eligió otro color, reemplaza el color guardado
       lista[idx].color = color;
     }
   } else {
-    // Es un marcado nuevo
     lista.push({
       id: Date.now(),
       libro: nombreLibro,
@@ -298,21 +318,17 @@ export function guardarResaltadoPersonal(
   localStorage.setItem(STORAGE_KEY_RESALTADOS, JSON.stringify(lista));
 }
 
-/**
- * Pinta o limpia los versículos en pantalla según lo guardado en localStorage
- */
 export function aplicarResaltadosPersonales(nombreLibro, numeroCapitulo) {
   const lista = obtenerResaltadosPersonales();
   const capNum = Number(numeroCapitulo);
 
-  // 1. Limpieza visual previa de todos los versículos
   document.querySelectorAll("[data-versiculo]").forEach((el) => {
-    el.style.backgroundColor = "transparent";
+    el.style.removeProperty("background-color");
     el.style.padding = "0px";
     el.style.borderRadius = "0px";
+    el.removeAttribute("data-fibron-color");
   });
 
-  // 2. Aplicar únicamente los resaltados guardados en la lista activa
   const delCapitulo = lista.filter(
     (item) => item.libro === nombreLibro && Number(item.capitulo) === capNum,
   );
@@ -322,28 +338,23 @@ export function aplicarResaltadosPersonales(nombreLibro, numeroCapitulo) {
       `[data-versiculo="${item.versiculo}"]`,
     );
     if (elVerso) {
-      elVerso.style.backgroundColor = obtenerCodigoColorFibron(item.color);
+      const colorFondo = obtenerCodigoColorFibron(item.color);
+      elVerso.setAttribute("data-fibron-color", item.color);
+      elVerso.style.setProperty("background-color", colorFondo, "important");
       elVerso.style.borderRadius = "4px";
       elVerso.style.padding = "2px 6px";
     }
   });
 }
 
-/**
- * Borra TODOS los resaltados personales del capítulo activo
- */
 export function borrarTodosResaltadosCapitulo(nombreLibro, numeroCapitulo) {
   let lista = obtenerResaltadosPersonales();
   const capNum = Number(numeroCapitulo);
 
-  // Filtramos la lista dejando únicamente los versículos de OTROS capítulos o libros
   const listaFiltrada = lista.filter(
     (item) => !(item.libro === nombreLibro && Number(item.capitulo) === capNum),
   );
 
-  // Guardamos la lista actualizada en localStorage
   localStorage.setItem(STORAGE_KEY_RESALTADOS, JSON.stringify(listaFiltrada));
-
-  // Volvemos a renderizar la vista para que queden todos limpios
   aplicarResaltadosPersonales(nombreLibro, numeroCapitulo);
 }

@@ -861,6 +861,24 @@ export function initFibronEvents() {
 }
 
 /**
+ * Aplica o limpia el color del fibrón en un elemento protegiendo el fondo
+ * frente a reglas generales de modo sepia.
+ */
+export function aplicarColorFibronElemento(elemento, colorNombre, rgbaColor) {
+  if (!elemento) return;
+
+  if (!colorNombre || colorNombre === "borrar" || !rgbaColor) {
+    elemento.removeAttribute("data-fibron-color");
+    elemento.style.removeProperty("background-color");
+    elemento.style.removeProperty("color");
+    return;
+  }
+
+  elemento.setAttribute("data-fibron-color", colorNombre);
+  elemento.style.setProperty("background-color", rgbaColor, "important");
+}
+
+/**
  * Conecta el clic en cada versículo cuando el modo Fibrón está activo
  */
 export function conectarEventosLecturaFibron(nombreLibro, numeroCapitulo) {
@@ -885,7 +903,6 @@ export function conectarEventosLecturaFibron(nombreLibro, numeroCapitulo) {
     });
   });
 }
-
 /**
  * Genera y muestra automáticamente el Índice de Contenido Exegético en la Guía
  */

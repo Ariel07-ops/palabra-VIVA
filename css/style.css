@@ -9,22 +9,23 @@
   --text-light: #e0e0e0;
   --font-serif: "Lora", Georgia, serif;
   --font-roman: "Cinzel", serif;
-  color-scheme: dark; /* Esto ayuda a que el navegador sepa que debe usar barras oscuras */
+  color-scheme: light dark;
+
   /* Variables de Tema Noche (Por defecto) */
   --bg-color: #121212;
   --text-color: #f3e5ab;
   --card-bg: rgba(255, 255, 255, 0.05);
   --border-color: rgba(212, 175, 55, 0.3);
-  color-scheme: light dark;
 }
 
 /* --- TEMA CLARO (Modo Luminoso) --- */
 body.light-mode {
   --bg-dark: #fcfbfa;
   --bg-panel: #e8e4dc;
-  --bg-color: #fcfbfa !important;
-  --text-color: #2c2c2c !important;
-  --text-light: #2c2c2c !important;
+  --bg-color: #fcfbfa;
+  --text-color: #2c2c2c;
+  --text-light: #2c2c2c;
+  --card-bg: rgba(0, 0, 0, 0.04);
   --border-color: #b39353;
 }
 
@@ -41,16 +42,19 @@ body {
   height: 100%;
   overflow: auto;
 }
+
 body {
   margin: 0;
   padding: 0;
   width: 100%;
   height: 100vh;
-  background-color: #000000;
+  background-color: var(--bg-dark);
+  color: var(--text-light);
   /* Esto es la clave para que no corte nada */
   padding-bottom: env(safe-area-inset-bottom);
   padding-top: env(safe-area-inset-top);
 }
+
 .screen {
   position: fixed;
   top: 65px; /* Tu navbar queda arriba */
@@ -59,31 +63,32 @@ body {
   height: calc(
     100vh - 65px + env(safe-area-inset-bottom)
   ); /* Esto cubre hasta el fondo */
-  background-color: #000000;
+  background-color: var(--bg-dark);
   z-index: 10;
   overflow-y: auto;
 }
 
-/* Forzar colores de textos principales en modo claro */
-body.light-mode p,
-body.light-mode span,
+/* Colores de textos principales en modo claro (sin pisar modales ni cajas especiales) */
+body.light-mode p:not(.pv-modal-body p):not(.intro-libro-clave-box p),
+body.light-mode span:not(.intro-libro-badge),
 body.light-mode h1,
-body.light-mode h2,
+body.light-mode h2:not(.pv-modal-header h2),
 body.light-mode h3,
 body.light-mode .split-block p,
 body.light-mode .header-statement,
 body.light-mode .reflection,
 body.light-mode .focus-text {
-  color: #2c2c2c !important;
+  color: #2c2c2c;
 }
 
 .split-block p,
 .testamento-card p {
   color: #d1d1d1;
 }
+
 body.light-mode .split-block p,
 body.light-mode .testamento-card p {
-  color: #4a4a4a !important;
+  color: #4a4a4a;
 }
 
 /* ==========================================
@@ -103,7 +108,7 @@ body.light-mode .testamento-card p {
   padding-left: 15px;
   padding-right: 15px;
 
-  /* --- EFECTO VIDRIO ES MERILADO TRANSLÚCIDO --- */
+  /* --- EFECTO VIDRIO ESMERILADO TRANSLÚCIDO --- */
   background-color: rgba(11, 12, 16, 0.75); /* El 0.75 le da la transparencia */
   backdrop-filter: blur(
     10px
@@ -112,6 +117,12 @@ body.light-mode .testamento-card p {
 
   border-bottom: 1px solid rgba(212, 175, 55, 0.4);
 }
+
+body.light-mode .top-navbar {
+  background-color: rgba(252, 251, 250, 0.85);
+  border-bottom: 1px solid rgba(179, 147, 83, 0.45);
+}
+
 .nav-center {
   display: flex;
   align-items: center;
@@ -119,8 +130,8 @@ body.light-mode .testamento-card p {
   flex: 1;
   justify-content: center;
 }
-/* acá esta el logo de la barra de nav lateral */
 
+/* acá esta el logo de la barra de nav lateral */
 .nav-brand-icon,
 .sidebar-brand-icon {
   width: 36px;
@@ -133,6 +144,7 @@ body.light-mode .testamento-card p {
   margin-top: 10px;
   margin-left: 5px;
 }
+
 /* Animación para el giro 3D */
 @keyframes moneda-giro {
   0% {
@@ -155,7 +167,6 @@ body.light-mode .testamento-card p {
     filter: brightness(1) drop-shadow(0 0 0px gold);
   }
 }
-
 .sidebar-brand-icon {
   /* Aplicamos ambas animaciones */
   animation:
@@ -851,19 +862,19 @@ body.light-mode #lista-libros-nuevo > div:hover {
 }
 /* Recuperar los bordes de colores superiores en Modo Claro para el panel de estudio */
 body.light-mode .fan-column.col-1 {
-  border-top: 4px solid #800080 !important;
+  border-top: 7px solid #800080 !important;
 }
 
 body.light-mode .fan-column.col-2 {
-  border-top: 4px solid #b8860b !important;
+  border-top: 7px solid #b8860b !important;
 }
 
 body.light-mode .fan-column.col-3 {
-  border-top: 4px solid #a38a54 !important;
+  border-top: 7px solid #a38a54 !important;
 }
 
 body.light-mode .fan-column.col-4 {
-  border-top: 4px solid #e34234 !important;
+  border-top: 7px solid #e34234 !important;
 }
 body.light-mode #screen-idioma,
 body.light-mode #screen-sugerir {
@@ -2124,16 +2135,16 @@ body:has(#screen-lectura.active) #study-card {
 }
 
 .col-1 {
-  border-top: 6px solid #800080 !important;
+  border-top: 7px solid #800080 !important;
 }
 .col-2 {
-  border-top: 6px solid #b8860b !important;
+  border-top: 7px solid #b8860b !important;
 }
 .col-3 {
-  border-top: 6px solid #e6d7b2 !important;
+  border-top: 7px solid #e6d7b2 !important;
 }
 .col-4 {
-  border-top: px solid #e34234 !important;
+  border-top: 7px solid #e34234 !important;
 }
 
 body.light-mode .col-3 {
@@ -2581,19 +2592,19 @@ body.light-mode #lista-libros-nuevo > div:hover {
 }
 /* Recuperar los bordes de colores superiores en Modo Claro para el panel de estudio */
 body.light-mode .fan-column.col-1 {
-  border-top: 4px solid #800080 !important;
+  border-top: 7px solid #800080 !important;
 }
 
 body.light-mode .fan-column.col-2 {
-  border-top: 4px solid #b8860b !important;
+  border-top: 7px solid #b8860b !important;
 }
 
 body.light-mode .fan-column.col-3 {
-  border-top: 4px solid #a38a54 !important;
+  border-top: 7px solid #a38a54 !important;
 }
 
 body.light-mode .fan-column.col-4 {
-  border-top: 4px solid #e34234 !important;
+  border-top: 7px solid #e34234 !important;
 }
 body.light-mode #screen-idioma,
 body.light-mode #screen-sugerir {
@@ -5272,7 +5283,44 @@ body.modo-sepia #screen-cuaderno button {
   overflow: hidden;
   position: relative;
 }
+/* Modo claro: fondo claro limpio y texto oscuro de alto contraste */
+body.modo-claro #modal-introduccion-libro .pv-modal-box,
+body:not(.modo-oscuro):not(.modo-sepia)
+  #modal-introduccion-libro
+  .pv-modal-box {
+  background: #fbf9f5;
+  color: #1f2428;
+  border-color: rgba(160, 125, 35, 0.45);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+}
 
+body.modo-claro #modal-introduccion-libro .pv-modal-body,
+body.modo-claro #modal-introduccion-libro .pv-modal-body p,
+body.modo-claro #modal-introduccion-libro .pv-modal-header h2,
+body:not(.modo-oscuro):not(.modo-sepia)
+  #modal-introduccion-libro
+  .pv-modal-body,
+body:not(.modo-oscuro):not(.modo-sepia)
+  #modal-introduccion-libro
+  .pv-modal-body
+  p,
+body:not(.modo-oscuro):not(.modo-sepia)
+  #modal-introduccion-libro
+  .pv-modal-header
+  h2 {
+  background-color: transparent;
+  color: #1f2428;
+}
+
+body.modo-claro #modal-introduccion-libro .intro-libro-clave-box,
+body:not(.modo-oscuro):not(.modo-sepia)
+  #modal-introduccion-libro
+  .intro-libro-clave-box {
+  background: #f1ece1;
+  color: #1f2428;
+}
+
+/* Modo sepia: pergamino cálido parejo con texto marrón oscuro */
 .pv-modal-header {
   flex: 0 0 auto;
   display: flex;
@@ -5345,6 +5393,77 @@ body.modo-sepia #screen-cuaderno button {
   border-radius: 6px;
   font-size: 0.9rem;
   margin-top: 8px;
+}
+
+/* ==========================================
+   TEMAS DEL MODAL DE INTRODUCCIÓN (CLARO Y SEPIA)
+   Van DESPUÉS de las reglas base para ganar en cascada
+   ========================================== */
+
+/* Modo claro (body.light-mode) */
+body.light-mode #modal-introduccion-libro .pv-modal-box {
+  background: #fcfbfa;
+  color: #242424;
+  border-color: rgba(179, 147, 83, 0.5);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
+}
+
+body.light-mode #modal-introduccion-libro .pv-modal-header h2,
+body.light-mode #modal-introduccion-libro .pv-modal-body,
+body.light-mode #modal-introduccion-libro .pv-modal-body p,
+body.light-mode #modal-introduccion-libro .intro-libro-corta,
+body.light-mode #modal-introduccion-libro .intro-libro-clave-box,
+body.light-mode #modal-introduccion-libro #intro-libro-clave-titulo,
+body.light-mode #modal-introduccion-libro #intro-libro-clave {
+  background-color: transparent;
+  color: #242424;
+}
+
+body.light-mode #modal-introduccion-libro .intro-libro-badge {
+  color: #8a6618;
+}
+
+body.light-mode #modal-introduccion-libro .btn-cerrar-intro {
+  color: #242424;
+  border-color: rgba(36, 36, 36, 0.25);
+}
+
+body.light-mode #modal-introduccion-libro .intro-libro-clave-box {
+  background: #f2ede2;
+  border-left-color: #9e7b2f;
+}
+
+/* Modo sepia (body.modo-sepia) */
+body.modo-sepia #modal-introduccion-libro .pv-modal-box {
+  background: #f4ead5;
+  color: #2c2116;
+  border-color: rgba(145, 105, 45, 0.5);
+  box-shadow: 0 16px 40px rgba(35, 22, 8, 0.32);
+}
+
+body.modo-sepia #modal-introduccion-libro .pv-modal-header h2,
+body.modo-sepia #modal-introduccion-libro .pv-modal-body,
+body.modo-sepia #modal-introduccion-libro .pv-modal-body p,
+body.modo-sepia #modal-introduccion-libro .intro-libro-corta,
+body.modo-sepia #modal-introduccion-libro .intro-libro-clave-box,
+body.modo-sepia #modal-introduccion-libro #intro-libro-clave-titulo,
+body.modo-sepia #modal-introduccion-libro #intro-libro-clave {
+  background-color: transparent;
+  color: #2c2116;
+}
+
+body.modo-sepia #modal-introduccion-libro .intro-libro-badge {
+  color: #7a5219;
+}
+
+body.modo-sepia #modal-introduccion-libro .btn-cerrar-intro {
+  color: #2c2116;
+  border-color: rgba(44, 33, 22, 0.28);
+}
+
+body.modo-sepia #modal-introduccion-libro .intro-libro-clave-box {
+  background: #e9d9ba;
+  border-left-color: #8c6223;
 }
 
 /* Ajuste específico para orientación apaisada (landscape) */
@@ -5551,4 +5670,209 @@ svg[aria-hidden="true"] {
   padding-right: 8px;
   text-align: center !important;
   box-sizing: border-box;
+}
+/* ==========================================
+   EXPERIMENTO GENERAL MODO SEPIA (PONER AL FINAL DEL CSS)
+   ========================================== */
+body.modo-sepia {
+  background-color: #f4ead5 !important;
+  color: #2c2116 !important;
+}
+
+body.modo-sepia .screen,
+body.modo-sepia .app-container,
+body.modo-sepia .content-area,
+body.modo-sepia section:not(.header),
+body.modo-sepia main {
+  background-color: transparent !important;
+  color: #2c2116 !important;
+}
+
+body.modo-sepia p,
+body.modo-sepia span:not(.intro-libro-badge),
+body.modo-sepia em,
+body.modo-sepia h1,
+body.modo-sepia h2,
+body.modo-sepia h3,
+body.modo-sepia h4,
+body.modo-sepia li {
+  color: #2c2116 !important;
+}
+
+body.modo-sepia .card,
+body.modo-sepia .tarjeta,
+body.modo-sepia div[class*="box"] {
+  background-color: #eadbc0 !important;
+  color: #2c2116 !important;
+}
+/* ==========================================
+   REGLA GENÉRICA PARA TEXTOS EN MODO SEPIA
+   ========================================== */
+body.modo-sepia
+  :is(
+    p,
+    span,
+    a,
+    li,
+    label,
+    small,
+    strong,
+    em,
+    blockquote,
+    cite,
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6
+  ):not(.intro-libro-badge):not(.intro-libro-badge *):not(.data-color):not(
+    .linea-versiculo
+  ):not([data-color]) {
+  background-color: transparent !important;
+  color: #2c2116 !important;
+  -webkit-text-fill-color: #2c2116 !important;
+} /* ==========================================
+   AJUSTE MODO SEPIA: ÍNDICE EXEGÉTICO
+   ========================================== */
+body.modo-sepia #acordeon-indice-exegetico,
+body.modo-sepia #acordeon-indice-exegetico div,
+body.modo-sepia #lista-indice-dinamico,
+body.modo-sepia #lista-indice-dinamico ul,
+body.modo-sepia #lista-indice-dinamico li {
+  background-color: transparent !important;
+  color: #2c2116 !important;
+  -webkit-text-fill-color: #2c2116 !important;
+}
+/* ==========================================
+   BLINDAJE MODO SEPIA: BOTONES DEL FIBRÓN
+   ========================================== */
+body.modo-sepia .btn-color-fibron,
+body.modo-sepia #paleta-fibron .btn-color-fibron {
+  opacity: 0.95 !important;
+}
+
+body.modo-sepia .btn-color-fibron[data-color="amarillo"] {
+  background: rgba(241, 196, 15, 0.9) !important;
+  background-color: rgba(241, 196, 15, 0.9) !important;
+}
+
+body.modo-sepia .btn-color-fibron[data-color="verde"] {
+  background: rgba(46, 204, 113, 0.9) !important;
+  background-color: rgba(46, 204, 113, 0.9) !important;
+}
+
+body.modo-sepia .btn-color-fibron[data-color="azul"] {
+  background: rgba(52, 152, 219, 0.9) !important;
+  background-color: rgba(52, 152, 219, 0.9) !important;
+}
+
+body.modo-sepia .btn-color-fibron[data-color="rosa"] {
+  background: rgba(233, 30, 99, 0.9) !important;
+  background-color: rgba(233, 30, 99, 0.9) !important;
+}
+
+body.modo-sepia .btn-color-fibron.eraser {
+  background: #333333 !important;
+  background-color: #333333 !important;
+  border-color: #ff5555 !important;
+  color: #ff5555 !important;
+  -webkit-text-fill-color: #ff5555 !important;
+}
+/* ==========================================
+   RESALTADO EN VERSÍCULOS SEGÚN [data-color] EN MODO SEPIA
+   ========================================== */
+body.modo-sepia .linea-versiculo[data-color="amarillo"] {
+  background-color: rgba(241, 196, 15, 0.35) !important;
+  color: #2c2116 !important;
+  -webkit-text-fill-color: #2c2116 !important;
+}
+
+body.modo-sepia .linea-versiculo[data-color="verde"] {
+  background-color: rgba(46, 204, 113, 0.35) !important;
+  color: #2c2116 !important;
+  -webkit-text-fill-color: #2c2116 !important;
+}
+
+body.modo-sepia .linea-versiculo[data-color="azul"] {
+  background-color: rgba(52, 152, 219, 0.35) !important;
+  color: #2c2116 !important;
+  -webkit-text-fill-color: #2c2116 !important;
+}
+
+body.modo-sepia .linea-versiculo[data-color="rosa"] {
+  background-color: rgba(233, 30, 99, 0.35) !important;
+  color: #2c2116 !important;
+  -webkit-text-fill-color: #2c2116 !important;
+}
+/* ==========================================
+   PRUEBA RESALTADO FIBRÓN EN MODO SEPIA
+   ========================================== */
+body.modo-sepia .linea-versiculo[data-color="amarillo"],
+body.modo-sepia .linea-versiculo[data-fibron="amarillo"] {
+  background-color: rgba(241, 196, 15, 0.35) !important;
+  color: #2c2116 !important;
+  -webkit-text-fill-color: #2c2116 !important;
+}
+
+body.modo-sepia .linea-versiculo[data-color="verde"],
+body.modo-sepia .linea-versiculo[data-fibron="verde"] {
+  background-color: rgba(46, 204, 113, 0.35) !important;
+  color: #2c2116 !important;
+  -webkit-text-fill-color: #2c2116 !important;
+}
+
+body.modo-sepia .linea-versiculo[data-color="azul"],
+body.modo-sepia .linea-versiculo[data-fibron="azul"] {
+  background-color: rgba(52, 152, 219, 0.35) !important;
+  color: #2c2116 !important;
+  -webkit-text-fill-color: #2c2116 !important;
+}
+
+body.modo-sepia .linea-versiculo[data-color="rosa"],
+body.modo-sepia .linea-versiculo[data-fibron="rosa"] {
+  background-color: rgba(233, 30, 99, 0.35) !important;
+  color: #2c2116 !important;
+  -webkit-text-fill-color: #2c2116 !important;
+}
+/* Abanico en modo sepia tomando el estilo claro */
+body.modo-sepia #study-card {
+  background: #f4f1ea !important;
+}
+
+body.modo-sepia .fan-column {
+  background: #ffffff !important;
+  border-color: rgba(180, 140, 40, 0.4) !important;
+  color: #2c2c2c !important;
+}
+
+body.modo-sepia .fan-column p,
+body.modo-sepia .fan-column span,
+body.modo-sepia .extended-text {
+  color: #2c2c2c !important;
+}
+
+body.modo-sepia #study-card .column-subtitle {
+  color: #333333 !important;
+  background-color: transparent !important;
+}
+
+body.modo-sepia .fan-column.expanded-full {
+  background-color: #f4f1ea !important;
+}
+/* Franja superior de color en modo sepia para cada columna */
+body.modo-sepia .fan-column.col-1 {
+  border-top: 7px solid rgb(128, 0, 128) !important;
+}
+
+body.modo-sepia .fan-column.col-2 {
+  border-top: 7px solid var(--color-col-2, #d4af37) !important;
+}
+
+body.modo-sepia .fan-column.col-3 {
+  border-top: 7px solid var(--color-col-3, #a38a54) !important;
+}
+
+body.modo-sepia .fan-column.col-4 {
+  border-top: 7px solid var(--color-col-4, #c0392b) !important;
 }
